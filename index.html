@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Concurso — Guarda Municipal Campinas</title>
+<meta name="claude:search" content="Aplicativo de estudos teóricos para o concurso da Guarda Municipal de Campinas (Edital 02/2026, Vunesp). Mostra o que estudar a cada dia, cronograma de 14 semanas, temporizadores de 2 horas, revisões automáticas, progresso e anotações. Visual azul-marinho com detalhes verdes; planner de estudos.">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--tx:#0f1f3a;--mu:#5b6b84;--nv:#0b2447;--gr:#17a05d;--bd:#dde4ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1424;--card:#12213a;--tx:#e8eef8;--mu:#9fb0c8;--nv:#1d3a6b;--gr:#2fc27a;--bd:#233655}}
+:root[data-theme="dark"]{--bg:#0a1424;--card:#12213a;--tx:#e8eef8;--mu:#9fb0c8;--nv:#1d3a6b;--gr:#2fc27a;--bd:#233655}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{display:flex;min-height:100vh}
+nav{width:210px;background:#0b2447;color:#fff;padding:16px 10px;position:sticky;top:0;height:100vh;flex:none}
+nav h1{font-size:16px;margin:4px 8px 16px}nav h1 span{color:#3ddc97}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#cfd9ea;padding:10px;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on{background:#17a05d;color:#fff}
+main{flex:1;padding:20px;max-width:980px;min-width:0}
+h2{margin:0 0 14px;color:var(--tx)}h3{margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;border-top:3px solid var(--gr)}
+.k b{display:block;font-size:24px}.k small,.mu{color:var(--mu)}
+.big{background:#0b2447;color:#fff;border-radius:12px;padding:16px;margin-bottom:12px}.big b{font-size:44px;color:#3ddc97}
+button.b,.bt{background:var(--gr);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+button.o{background:none;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+button.d{background:#c0392b;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px;max-width:100%}
+textarea{width:100%;min-height:90px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gr)}
+.tm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--bd)}.tm:last-child{border:0}
+.tm .t{font:600 24px ui-monospace,monospace;min-width:76px}.tm .n{flex:1;min-width:140px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--bd)}.tag.r{background:#fde2de;color:#9b2c1f}.tag.v{background:#d7f3e5;color:#0d6b3d}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--bd)}.row .n{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}ul{margin:4px 0;padding-left:20px}
+@media(max-width:760px){nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;display:flex;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav h1{display:none}nav button{width:auto;white-space:nowrap;padding:8px 10px;font-size:13px}main{padding:14px 12px 90px}}
+</style>
+<meta name="theme-color" content="#0b2447">
+<meta name="description" content="Planner de estudos teóricos para o concurso da Guarda Municipal de Campinas.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head><body>
+<div id="app"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const D=864e5,pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},fd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),ad=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const br=d=>d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const sh=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+let S=null;try{S=JSON.parse(localStorage.getItem('mc')||'null')}catch(e){}
+S=Object.assign({exam:'2027-03-21',start:'2026-12-14',t:{},log:{},tm:{},notes:[],rv:{}},S||{});
+const save=()=>{try{localStorage.setItem('mc',JSON.stringify(S))}catch(e){}};
+const SJ={leg:'Legislação específica',por:'Língua Portuguesa',mat:'Matemática e Raciocínio Lógico',mun:'Legislação Municipal',geo:'Geografia de Campinas'};
+const T=[],mk=(s,n,a)=>{const id=s+T.filter(x=>x.s==s).length;T.push({id,s,n,a:a||''});return id};
+const L=(n,k)=>Array.from({length:k},(_,i)=>mk('leg',k>1?n+' — parte '+(i+1)+'/'+k:n));
+const P=n=>{const x=L(n,2);return[[x[0]],[x[1]]]};
+const WT=['Estatuto Geral das Guardas Municipais','ECA — direitos fundamentais','ECA — educação, prevenção e ato infracional','Estatuto da Pessoa Idosa','Código Penal — crimes contra a pessoa','Código Penal — crimes contra o patrimônio','Código Penal — crimes contra a Administração Pública','Lei Maria da Penha e Direitos Humanos','Discriminação Racial, CTB e CTN','Susp e Crimes Ambientais','Uso da força, Abuso de Autoridade, CPP e demais decretos','Geografia de Campinas e Legislação Municipal','Português, Matemática e Raciocínio Lógico','Revisão geral'];
+const W=[P('Lei 13.022/2014 — Estatuto Geral das Guardas Municipais'),P('Lei 8.069/1990 — ECA, direitos fundamentais'),P('Lei 8.069/1990 — ECA, educação, prevenção e ato infracional'),P('Lei 10.741/2003 — Estatuto da Pessoa Idosa'),P('Decreto-Lei 2.848/1940 — Código Penal, crimes contra a pessoa'),P('Decreto-Lei 2.848/1940 — Código Penal, crimes contra o patrimônio'),P('Decreto-Lei 2.848/1940 — Código Penal, crimes contra a Administração Pública')];
+W.push([[mk('leg','Lei 11.340/2006 — Lei Maria da Penha')],[mk('leg','Declaração Universal dos Direitos Humanos')]]);
+{const a=mk('leg','Lei Estadual 14.187/2010 — Discriminação Racial'),c=L('Lei 9.503/1997 — Código de Trânsito Brasileiro',2),n=mk('leg','Lei 5.172/1966 — Código Tributário Nacional');W.push([[a,c[0]],[c[1],n]])}
+W.push([[mk('leg','Lei 13.675/2018 — Susp')],[mk('leg','Lei 9.605/1998 — Crimes Ambientais')]]);
+{const c=L('Decreto-Lei 3.689/1941 — Código de Processo Penal',2);W.push([[mk('leg','Lei 13.060/2014 — Instrumentos de menor potencial ofensivo'),mk('leg','Decreto 12.341/2024'),mk('leg','Lei 13.869/2019 — Abuso de Autoridade')],[c[0],c[1],mk('leg','Decreto 11.615/2023')]])}
+W.push([[mk('mun','Lei 1.399/1955 — artigos 15 e 184 a 204','arts. 15 e 184 a 204')],[mk('mun','Decreto 21.019/2020')]]);
+const por=['Interpretação de textos','Sinônimos e antônimos','Sentido próprio e figurado','Pontuação','Classes de palavras','Concordância','Regência','Colocação pronominal','Crase'].map(n=>mk('por',n));
+const mat=['Operações','Frações','Decimais','Potenciação','Radiciação','MMC','MDC','Porcentagem','Razão','Proporção','Regra de três','Equações','Sistemas','Medidas','Tabelas','Gráficos','Média','Geometria','Lógica de argumentação','Diagramas','Sequências'].map(n=>mk('mat',n));
+const geo=['Região Metropolitana de Campinas','Municípios integrantes da RMC','Cidades limítrofes','Região Norte','Região Sul','Região Leste','Região Oeste','Distritos','Próprios públicos municipais'].map(n=>mk('geo',n));
+const SL={},put=(k,...i)=>(SL[k]=SL[k]||[]).push(...i);
+W.forEach((p,i)=>{put((i+1)+'-1',...p[0]);put((i+1)+'-3',...p[1])});
+const sp=(ids,dw,w)=>ids.forEach((id,i)=>put((Math.floor(i*w/ids.length)+1)+'-'+dw,id));
+sp(por,2,13);sp(mat,4,13);sp(geo,5,12);
+const ST=(id)=>(S.t[id]||{}).s||'n',tp=id=>T.find(x=>x.id==id);
+const setT=(id,o)=>{S.t[id]=Object.assign(S.t[id]||{},o);save()};
+const mon=()=>{const s=pd(S.start);return ad(s,-((s.getDay()+6)%7))};
+const wk=d=>Math.floor(Math.round((d-mon())/D)/7)+1;
+const NA=['n','a','ok'],NM={n:'Não iniciado',a:'Em andamento',ok:'Concluído'};
+function plan(w,dw){
+ if(dw==0)return{t:'Descanso',ids:[],rest:1};
+ const f=s=>T.filter(x=>s.includes(x.s)).map(x=>x.id);
+ if(w==14){const lg=f(['leg']),h=lg.length>>1;return{t:'Revisão geral — '+{1:'Legislação (1ª metade)',2:SJ.por,3:'Legislação (2ª metade)',4:SJ.mat,5:'Legislação Municipal e Geografia',6:'Pontos pendentes de todas as matérias'}[dw],ids:{1:lg.slice(0,h),2:f(['por']),3:lg.slice(h),4:f(['mat']),5:f(['mun','geo']),6:T.filter(x=>ST(x.id)!='ok').map(x=>x.id)}[dw]}}
+ if(dw==6){const ids=[];for(let d=1;d<=5;d++)ids.push(...(SL[w+'-'+d]||[]));return{t:'Revisão teórica semanal',ids}}
+ if(w==13&&(dw==1||dw==3)){const s=dw==1?'por':'mat';return{t:'Retomada — '+SJ[s],ids:f([s]).filter(i=>ST(i)!='ok')}}
+ const t={1:'Legislação específica',2:SJ.por,3:'Legislação específica',4:SJ.mat,5:'Legislação Municipal e Geografia de Campinas'}[dw];
+ return{t:w==12&&(dw==1||dw==3)?SJ.mun:t,ids:SL[w+'-'+dw]||[]};
+}
+const planD=d=>{const w=wk(d);return w<1?{t:'O plano começa em '+sh(mon()),ids:[],pre:1}:w>14?{t:'Plano de 14 semanas encerrado',ids:[],pre:1}:plan(w,d.getDay())};
+const art=x=>x.a||'conforme edital (edite em Matérias)';
+const tl=ids=>ids.length?'<ul>'+ids.map(i=>{const x=tp(i);return'<li>'+esc(x.n)+' <small class="mu">— artigos: '+esc((S.t[i]||{}).a||x.a||'conforme edital')+'</small></li>'}).join('')+'</ul>':'<p class="mu">Sem assunto novo neste dia: releia suas anotações e resumos da matéria.</p>';
+const ART=ST;
+// timers
+const STP=[['Teoria principal',50],['Aprofundamento',40],['Revisão ativa (sem questões)',20],['Resumo e registro de dúvidas',10]];
+const tmo=k=>S.tm[k]=S.tm[k]||{e:[0,0,0,0],r:-1,st:0,dn:[0,0,0,0]};
+const rem=(m,i)=>{let e=m.e[i];if(m.r==i)e+=(Date.now()-m.st)/1000;return Math.max(0,STP[i][1]*60-e)};
+const pz=m=>{if(m.r>=0){m.e[m.r]+=(Date.now()-m.st)/1000;m.r=-1}};
+function tgo(i){const k=fd(today()),m=tmo(k);if(m.dn[i])return;pz(m);m.r=i;m.st=Date.now();planD(today()).ids.forEach(id=>{if(ST(id)=='n')setT(id,{s:'a'})});save();R()}
+function tpz(){pz(tmo(fd(today())));save();R()}
+function tfin(i){const k=fd(today()),m=tmo(k);if(m.r==i)pz(m);m.dn[i]=1;m.e[i]=STP[i][1]*60;if(m.dn.every(x=>x)&&!S.log[k]){S.log[k]=120;planD(today()).ids.forEach(id=>{const t=S.t[id]||{};setT(id,{s:'ok',d:t.d||k})})}save();R()}
+setInterval(()=>{const m=S.tm[fd(today())];if(m&&m.r>=0&&rem(m,m.r)<=0)tfin(m.r);else if(pg=='hoje'&&m&&m.r>=0)R()},1000);
+const mm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+// reviews
+function revs(){const o=[];T.forEach(x=>{const t=S.t[x.id];if(t&&t.d)[1,7,30].forEach(n=>{const key=x.id+'-'+n;o.push({x,n,due:fd(ad(pd(t.d),n)),key,done:!!S.rv[key]})})});return o.sort((a,b)=>a.due<b.due?-1:1)}
+const rvDone=k=>{S.rv[k]=1;save();R()};
+const rvRow=r=>{const late=r.due<fd(today());return'<div class="row"><span class="n">'+esc(r.x.n)+' <span class="tag">'+r.n+(r.n==1?' dia':' dias')+'</span> '+(late?'<span class="tag r">atrasada</span>':'')+'</div><span class="mu">'+sh(pd(r.due))+'</span><button class="b" onclick="rvDone(\''+r.key+'\')">Revisado</button></div>'};
+// stats
+const hrs=()=>Object.values(S.log).reduce((a,b)=>a+b,0)/60;
+const nOk=s=>T.filter(x=>(!s||x.s==s)&&ST(x.id)=='ok').length;
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+const bar=p=>'<div class="bar"><i style="width:'+p+'%"></i></div>';
+function streak(){let d=today(),n=0;if(!S.log[fd(d)])d=ad(d,-1);for(let i=0;i<400;i++){if(d.getDay()==0){d=ad(d,-1);continue}if(S.log[fd(d)]){n++;d=ad(d,-1)}else break}return n}
+// pages
+let pg='dash',cw=null,eid=null,nf='';
+const PG=[['dash','🏠 Dashboard'],['hoje','📖 Estudar hoje'],['cron','🗓️ Cronograma'],['mat','📚 Matérias'],['rev','🔁 Revisões'],['prog','📈 Progresso'],['nota','📝 Anotações'],['cfg','⚙️ Config.']];
+function go(p){pg=p;R()}
+const pages={
+dash(){const t=today(),dl=Math.ceil((pd(S.exam)-t)/D),w=wk(t),p=planD(t),due=revs().filter(r=>!r.done&&r.due<=fd(t)).length;
+return'<h2>Dashboard</h2><div class="big"><b>'+Math.max(dl,0)+'</b> dias para a prova<br><small>'+br(pd(S.exam))+'</small></div>'+
+'<div class="card"><small class="mu">Hoje — '+br(t)+'</small><h3>'+esc(p.t)+'</h3>'+(p.rest||p.pre?'':tl(p.ids))+'<button class="b" onclick="go(\'hoje\')">Estudar hoje</button></div>'+
+'<div class="g"><div class="k"><small>Horas estudadas</small><b>'+hrs()+'h</b></div><div class="k"><small>Progresso (assuntos concluídos)</small><b>'+pct(nOk(),T.length)+'%</b></div><div class="k"><small>Semana do planejamento</small><b>'+(w<1?'—':w>14?'fim':w+'/14')+'</b></div><div class="k"><small>Revisões pendentes hoje</small><b>'+due+'</b></div></div>'+(w>=1&&w<=14?'<div class="card mu">Tema da semana: '+WT[w-1]+'</div>':'')},
+hoje(){const t=today(),k=fd(t),p=planD(t),m=tmo(k);
+if(p.rest)return'<h2>Estudar hoje</h2><div class="card"><h3>Domingo: descanso 😌</h3><p>Sem estudo hoje. Volte segunda-feira.</p></div>';
+if(p.pre)return'<h2>Estudar hoje</h2><div class="card"><h3>'+esc(p.t)+'</h3><p class="mu">Ajuste a data de início em Configurações, se quiser.</p></div>';
+const due=revs().filter(r=>!r.done&&r.due<=k);
+return'<h2>Estudar hoje</h2><div class="card"><small class="mu">'+br(t)+' · Semana '+wk(t)+' — '+WT[wk(t)-1]+'</small><h3>'+esc(p.t)+'</h3>'+tl(p.ids)+(S.log[k]?'<span class="tag v">✔ 2 horas registradas hoje</span>':'')+'</div>'+
+'<div class="card"><h3>Método — 120 minutos</h3>'+STP.map((s,i)=>{const r=rem(m,i),run=m.r==i;return'<div class="tm"><span class="t">'+mm(r)+'</span><span class="n">'+(i+1)+'. '+s[0]+' <small class="mu">('+s[1]+' min)</small></span>'+(m.dn[i]?'<span class="tag v">concluída</span>':(run?'<button class="o" onclick="tpz()">Pausar</button>':'<button class="b" onclick="tgo('+i+')">'+(m.e[i]?'Continuar':'Iniciar')+'</button>')+'<button class="o" onclick="tfin('+i+')">Concluir</button>')+'</div>'}).join('')+'</div>'+
+'<div class="card"><h3>Revisões para hoje</h3>'+(due.length?due.map(rvRow).join(''):'<p class="mu">Nenhuma revisão pendente.</p>')+'</div>'},
+cron(){const t=today();if(cw==null)cw=Math.min(14,Math.max(1,wk(t)));const s=ad(mon(),(cw-1)*7);
+return'<h2>Cronograma</h2><div class="card"><div class="row"><button class="o" onclick="cw=Math.max(1,cw-1);R()">◀</button><b class="n">Semana '+cw+' de 14 — '+WT[cw-1]+'</b><button class="o" onclick="cw=Math.min(14,cw+1);R()">▶</button></div></div>'+
+[1,2,3,4,5,6,0].map(i=>{const d=ad(s,i==0?6:i-1),p=plan(cw,i);return'<div class="card" '+(fd(d)==fd(t)?'style="border-color:var(--gr)"':'')+'><b>'+d.toLocaleDateString('pt-BR',{weekday:'long'})+' '+sh(d)+'</b> — '+esc(p.t)+(p.rest?'':tl(p.ids))+'</div>'}).join('')},
+mat(){return'<h2>Matérias</h2>'+Object.keys(SJ).map(s=>{const l=T.filter(x=>x.s==s),o=nOk(s),a=l.filter(x=>ST(x.id)=='a').length;return'<details class="card"><summary><b>'+SJ[s]+'</b> <span class="mu">— '+o+'/'+l.length+' concluídos'+(a?', '+a+' em andamento':'')+'</span></summary>'+bar(pct(o,l.length))+l.map(x=>'<div class="row"><span class="n">'+esc(x.n)+'</span><select onchange="setT(\''+x.id+'\',{s:this.value,d:this.value==\'ok\'?((S.t[\''+x.id+'\']||{}).d||fd(today())):(S.t[\''+x.id+'\']||{}).d});R()">'+NA.map(v=>'<option value="'+v+'"'+(ST(x.id)==v?' selected':'')+'>'+NM[v]+'</option>').join('')+'</select><input placeholder="artigos (edital)" value="'+esc((S.t[x.id]||{}).a??x.a)+'" onchange="setT(\''+x.id+'\',{a:this.value})"></div>').join('')+'</details>'}).join('')},
+rev(){const r=revs().filter(x=>!x.done),k=fd(today()),a=r.filter(x=>x.due<=k),b=r.filter(x=>x.due>k&&x.due<=fd(ad(today(),14)));
+return'<h2>Revisões</h2><p class="mu">Revisão = releitura, resumo e recuperação pela memória (24 h, 7 e 30 dias após estudar).</p><div class="card"><h3>Para hoje e atrasadas</h3>'+(a.length?a.map(rvRow).join(''):'<p class="mu">Nada pendente.</p>')+'</div><div class="card"><h3>Próximos 14 dias</h3>'+(b.length?b.map(rvRow).join(''):'<p class="mu">Nenhuma revisão agendada ainda. Elas surgem ao concluir assuntos.</p>')+'</div>'},
+prog(){const days=Object.keys(S.log),wks={};days.forEach(d=>{const w=wk(pd(d));wks[w]=wks[w]||{n:0,m:0};wks[w].n++;wks[w].m+=S.log[d]});
+return'<h2>Meu progresso</h2><div class="g"><div class="k"><small>Dias estudados</small><b>'+days.length+'</b></div><div class="k"><small>Horas acumuladas</small><b>'+hrs()+'h</b></div><div class="k"><small>Sequência</small><b>'+streak()+' d</b></div><div class="k"><small>Concluídos</small><b>'+nOk()+'/'+T.length+'</b></div></div><div class="card"><h3>Por matéria</h3>'+Object.keys(SJ).map(s=>{const l=T.filter(x=>x.s==s).length,o=nOk(s),a=T.filter(x=>x.s==s&&ST(x.id)=='a').length;return'<p><b>'+SJ[s]+'</b> <span class="mu">'+pct(o,l)+'% · '+o+' concluídos · '+a+' em andamento</span></p>'+bar(pct(o,l))}).join('')+'</div><div class="card"><h3>Histórico semanal</h3>'+(Object.keys(wks).length?'<div class="wrap"><table><tr><th>Semana</th><th>Dias</th><th>Horas</th></tr>'+Object.keys(wks).sort((a,b)=>a-b).map(w=>'<tr><td>'+(w<1?'antes do plano':w)+'</td><td>'+wks[w].n+'</td><td>'+wks[w].m/60+'h</td></tr>').join('')+'</table></div>':'<p class="mu">Nenhum estudo registrado ainda.</p>')+'</div>'},
+nota(){const e=S.notes.find(n=>n.id==eid)||{s:nf||'leg',t:'',x:''},l=S.notes.filter(n=>!nf||n.s==nf);
+return'<h2>Anotações</h2><div class="card"><h3>'+(eid?'Editar':'Nova')+' anotação</h3><p><select id="ns">'+Object.keys(SJ).map(s=>'<option value="'+s+'"'+(e.s==s?' selected':'')+'>'+SJ[s]+'</option>').join('')+'</select> <input id="nt" placeholder="Título" value="'+esc(e.t)+'"></p><textarea id="nx" placeholder="Resumo, dúvidas, pontos importantes...">'+esc(e.x)+'</textarea><p><button class="b" onclick="nsave()">Salvar</button> '+(eid?'<button class="o" onclick="eid=null;R()">Cancelar</button>':'')+'</p></div><p>Filtrar: <select onchange="nf=this.value;R()"><option value="">Todas</option>'+Object.keys(SJ).map(s=>'<option value="'+s+'"'+(nf==s?' selected':'')+'>'+SJ[s]+'</option>').join('')+'</select></p>'+(l.length?l.map(n=>'<div class="card"><b>'+esc(n.t||'Sem título')+'</b> <span class="tag">'+SJ[n.s]+'</span><p style="white-space:pre-wrap">'+esc(n.x)+'</p><button class="o" onclick="eid='+n.id+';R()">Editar</button> <button class="d" onclick="ndel('+n.id+')">Excluir</button></div>').join(''):'<p class="mu">Nenhuma anotação.</p>')},
+cfg(){return'<h2>Configurações</h2><div class="card"><p>Data da prova: <input type="date" value="'+S.exam+'" onchange="S.exam=this.value||S.exam;save();R()"></p><p>Início do plano de 14 semanas: <input type="date" value="'+S.start+'" onchange="S.start=this.value||S.start;save();R()"></p><p class="mu">O plano começa na segunda-feira da semana da data escolhida.</p></div><div class="card"><h3>Backup</h3><p class="mu">Copie o texto abaixo para guardar seus dados, ou cole um backup e importe.</p><textarea id="bk">'+esc(JSON.stringify(S))+'</textarea><p><button class="b" onclick="bimp()">Importar</button> <button class="d" id="rs" onclick="breset()">Apagar todos os dados</button></p></div>'}};
+function nsave(){const o={s:$('ns').value,t:$('nt').value.trim(),x:$('nx').value};if(!o.t&&!o.x)return;if(eid)Object.assign(S.notes.find(n=>n.id==eid),o);else S.notes.push(Object.assign({id:Date.now()},o));eid=null;save();R()}
+function ndel(id){S.notes=S.notes.filter(n=>n.id!=id);save();R()}
+function bimp(){try{const o=JSON.parse($('bk').value);if(!o||typeof o!='object'||!o.exam)throw 0;S=Object.assign(S,o);save();R()}catch(e){$('bk').value='Backup inválido.'}}
+let rc=0;function breset(){if(!rc){rc=1;$('rs').textContent='Clique de novo para confirmar';return}rc=0;S={exam:'2026-03-21'.replace('2026','2027'),start:'2026-12-14',t:{},log:{},tm:{},notes:[],rv:{}};save();R()}
+const $=id=>document.getElementById(id);
+function R(){$('nav').innerHTML='<h1>Meu <span>Concurso</span><br><small>GM Campinas</small></h1>'+PG.map(p=>'<button class="'+(p[0]==pg?'on':'')+'" onclick="go(\''+p[0]+'\')">'+p[1]+'</button>').join('');$('main').innerHTML=pages[pg]()}
+R();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Falha ao registrar o modo offline:", error));
+  });
+}
+</script>
+</body></html>
