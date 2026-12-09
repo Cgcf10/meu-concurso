@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Meu Concurso — Guarda Municipal Campinas",
+  "short_name": "Meu Concurso",
+  "description": "Planner de estudos teóricos para a Guarda Municipal de Campinas.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fa",
+  "theme_color": "#0b2447",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

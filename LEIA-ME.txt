@@ -1,0 +1,20 @@
+MEU CONCURSO — PWA
+
+CONTEÚDO
+- index.html: seu aplicativo original, adaptado para instalação PWA.
+- manifest.json: nome, cores, ícones e comportamento de instalação.
+- service-worker.js: cache básico para abrir o app offline depois da primeira visita.
+- icons/: ícones 192x192 e 512x512.
+
+PUBLICAÇÃO GRATUITA
+1. Extraia esta pasta do ZIP.
+2. Acesse https://app.netlify.com/drop
+3. Arraste a pasta "meu-concurso-pwa" (ou seu conteúdo) para a área indicada.
+4. Abra o endereço HTTPS criado pelo Netlify no Chrome do Android.
+5. No menu do Chrome, escolha "Instalar aplicativo" ou "Adicionar à tela inicial".
+
+OBSERVAÇÕES
+- O app usa localStorage para guardar progresso, cronograma, anotações e temporizadores.
+- Os dados ficam no armazenamento do navegador/dispositivo. Evite limpar os dados do site.
+- O modo offline foi configurado para o próprio HTML, manifesto e ícones. Teste após abrir o app online pelo menos uma vez.
+- Se atualizar o HTML no futuro, a versão do cache poderá precisar ser alterada em service-worker.js (CACHE_NAME).
